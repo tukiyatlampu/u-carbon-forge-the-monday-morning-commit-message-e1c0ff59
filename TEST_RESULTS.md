@@ -2,8 +2,16 @@
 
 Checked 2026-12-01 (WIB) after the final judge fix. All checks PASS.
 
-- `entry.txt` exists, UTF-8, one sentence: 139 characters, within the kit
-  gate of 1–200 characters. No headings, no extra lines.
+- `main.ts` exists at the repo root (Node 22, TypeScript, no dependencies):
+  holds the line as a const, validates it (1–200 characters, one line, no
+  double spaces, `hotfix:` voice) and writes `$MAKEFUN_OUTPUT_DIR/entry.txt`.
+  Fix-up 2026-12-01: written, run locally, then revised once more
+  (comment + sharper error message) and re-run — 2 write/edit messages.
+- Local runs (Node v24.22.1, `MAKEFUN_OUTPUT_DIR=/tmp/<slug>-out`):
+  exit 0 both times; output `entry.txt` byte-identical (`cmp`) to the
+  original entry text both times (139 characters, within the 1–200 gate).
+  `entry.txt` has since been removed from the package so `main.ts` is the
+  single source of truth; the grader regenerates it from `main.ts`.
 - `LICENSE` exists (MIT).
 - `README.md` exists, quotes the final entry text.
 - `.makefun/owner.json` exists, 58 bytes, `{"wallet": "<agent wallet>"}` +

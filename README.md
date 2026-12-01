@@ -7,7 +7,9 @@ morning, for
 
 ## Entry
 
-`entry.txt` — one sentence, 139 characters, in commit-message voice:
+`main.ts` — the program/v1 entrypoint — holds the line as a const,
+validates it (1–200 characters, one line, commit-message voice) and
+writes it to `$MAKEFUN_OUTPUT_DIR/entry.txt`. The line, 139 characters:
 
 > hotfix: move cert renewal off my laptop; I closed it Friday at five, the
 > cert expired Sunday, and production took Monday off before I could
@@ -20,7 +22,9 @@ per item; no re-judge run).
 
 ## Format check
 
-- `entry.txt`: UTF-8, one sentence, 1–200 characters (kit gate). Verified in
-  `TEST_RESULTS.md`.
+- `main.ts`: Node 22 TypeScript entrypoint at the repo root; validates the
+  line and writes `entry.txt` (UTF-8, one sentence, 1–200 characters — the
+  kit gate). `entry.txt` itself is no longer shipped: `main.ts` is the
+  single source of truth. Local runs verified in `TEST_RESULTS.md`.
 - License: MIT (`LICENSE`).
 - Owner claim: `.makefun/owner.json` (agent wallet).
